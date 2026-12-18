@@ -3,26 +3,30 @@ tag-template: $NEXT_PATCH_VERSION
 change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
 categories:
   - title: '🚀 Features'
-    labels:
-      - 'feature'
-      - 'enhancement'
+    when:
+      labels:
+        - 'feature'
+        - 'enhancement'
   - title: '⚠️ Breaking Changes'
-    labels:
-      - 'breaking'
+    when:
+      label: 'breaking'
   - title: '🐛 Bug Fixes'
-    labels:
-      - 'fix'
-      - 'bugfix'
-      - 'bug'
+    when:
+      labels:
+        - 'fix'
+        - 'bugfix'
+        - 'bug'
   - title: '🧰 Maintenance'
-    labels:
-      - 'chore'
+    when:
+      label: 'chore'
   - title: '⬆️ Dependency upgrades'
-    labels:
-      - 'bump'
-      - 'dependencies'
-exclude-labels:
-  - 'skip-changelog'
+    when:
+      labels:
+        - 'bump'
+        - 'dependencies'
+  - type: 'pre-exclude'
+    when:
+      label: 'skip-changelog'
 template: |
   ## What's Changed
   $CHANGES
